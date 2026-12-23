@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="../backend/Gatherly.API/Gatherly.API.csproj" />
+  <Project Path="../backend/Gatherly.Application/Gatherly.Application.csproj" />
+  <Project Path="../backend/Gatherly.Domain/Gatherly.Domain.csproj" />
+  <Project Path="../backend/Gatherly.Infrastructure/Gatherly.Infrastructure.csproj" />
+  <Project Path="Gatherly.csproj" />
+</Solution>
