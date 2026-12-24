@@ -1,4 +1,5 @@
-﻿using Gatherly.Domain.Entities.Common;
+﻿using Gatherly.Domain.Entities.Categories;
+using Gatherly.Domain.Entities.Common;
 using Gatherly.Domain.Enums;
 using System;
 using System.Collections.Generic;
@@ -17,7 +18,7 @@ namespace Gatherly.Domain.Entities.Events
         public DateTime StartsAtUtc { get; private set; }
 
         public DateTime EndsAtUtc { get; private set; }
-
+        public Guid CategoryId { get; private set; }
         public Guid OrganizerProfileId { get; private set; }
 
         public Guid? PlaceId { get; private set; }
@@ -28,13 +29,14 @@ namespace Gatherly.Domain.Entities.Events
         }
 
         public Event(
-            string title,
-            string description,
-            DateTime startsAtUtc,
-            DateTime endsAtUtc,
-            Guid organizerProfileId,
-            Guid? placeId,
-            Guid createdByUserId)
+    string title,
+    string description,
+    DateTime startsAtUtc,
+    DateTime endsAtUtc,
+    Guid organizerProfileId,
+    Guid categoryId,
+    Guid createdByUserId,
+    Guid? placeId = null)
         {
             if (string.IsNullOrWhiteSpace(title))
                 throw new ArgumentException("Event title is required.", nameof(title));
@@ -57,6 +59,11 @@ namespace Gatherly.Domain.Entities.Events
             if (createdByUserId == Guid.Empty)
                 throw new ArgumentException("Creator user ID cannot be empty.", nameof(createdByUserId));
 
+            if (categoryId == Guid.Empty)
+                throw new ArgumentException(
+                    "Category ID cannot be empty.",
+                    nameof(categoryId));
+
             Title = title.Trim();
             Description = description.Trim();
             StartsAtUtc = startsAtUtc;
@@ -65,7 +72,7 @@ namespace Gatherly.Domain.Entities.Events
             PlaceId = placeId;
 
             Status = EventStatus.Draft;
-
+            CategoryId = categoryId;
             SetCreatedBy(createdByUserId);
         }
 
@@ -74,6 +81,7 @@ namespace Gatherly.Domain.Entities.Events
             string description,
             DateTime startsAtUtc,
             DateTime endsAtUtc,
+            Guid categoryId,
             Guid updatedByUserId)
         {
             if (Status == EventStatus.Deleted)
@@ -96,11 +104,16 @@ namespace Gatherly.Domain.Entities.Events
 
             if (updatedByUserId == Guid.Empty)
                 throw new ArgumentException("Updated by user ID cannot be empty.", nameof(updatedByUserId));
+            if (categoryId == Guid.Empty)
+                throw new ArgumentException(
+                    "Category ID cannot be empty.",
+                    nameof(categoryId));
 
             Title = title.Trim();
             Description = description.Trim();
             StartsAtUtc = startsAtUtc;
             EndsAtUtc = endsAtUtc;
+            CategoryId = categoryId;
 
             MarkAsUpdated(updatedByUserId);
         }
