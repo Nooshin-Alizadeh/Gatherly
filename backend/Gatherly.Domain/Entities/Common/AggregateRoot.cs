@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Gatherly.Domain.Entities.Common
 {
-    public abstract class AggregateRoot : Entity
+    public abstract class AggregateRoot : AuditableEntity
     {
         protected AggregateRoot()
         {

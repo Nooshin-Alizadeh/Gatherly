@@ -10,7 +10,6 @@
     <Folder Include="Entities\Discussions\" />
     <Folder Include="Entities\Moderation\" />
     <Folder Include="Entities\Organizers\" />
-    <Folder Include="Entities\Places\" />
     <Folder Include="Entities\Users\" />
     <Folder Include="ValueObjects\" />
   </ItemGroup>

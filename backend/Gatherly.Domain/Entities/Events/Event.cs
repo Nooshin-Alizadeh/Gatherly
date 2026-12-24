@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Gatherly.Domain.Entities.Events
 {
-    public class Event : AuditableEntity
+    public class Event : AggregateRoot
     {
         public string Title { get; private set; } = string.Empty;
 
