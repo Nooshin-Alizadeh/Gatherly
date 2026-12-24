@@ -21,7 +21,7 @@ namespace Gatherly.Domain.Entities.Moderation
 
         public string Reason { get; private set; } = string.Empty;
 
-        public DateTime OccurredAtUtc { get; private set; }
+        public DateTimeOffset  OccurredAtUtc { get; private set; }
 
         private ModerationAction()
         {
@@ -64,7 +64,7 @@ namespace Gatherly.Domain.Entities.Moderation
             ActionType = actionType;
             ContentReportId = contentReportId;
             Reason = reason.Trim();
-            OccurredAtUtc = DateTime.UtcNow;
+            OccurredAtUtc = DateTimeOffset .UtcNow;
         }
 
         private static void ValidateId(Guid id, string parameterName)

@@ -25,7 +25,7 @@ namespace Gatherly.Domain.Entities.Moderation
 
         public Guid? ResolvedByUserId { get; private set; }
 
-        public DateTime? ResolvedAtUtc { get; private set; }
+        public DateTimeOffset ? ResolvedAtUtc { get; private set; }
 
         public string? ResolutionNotes { get; private set; }
 
@@ -90,7 +90,7 @@ namespace Gatherly.Domain.Entities.Moderation
 
             Status = ReportStatus.Resolved;
             ResolvedByUserId = moderatorUserId;
-            ResolvedAtUtc = DateTime.UtcNow;
+            ResolvedAtUtc = DateTimeOffset .UtcNow;
             ResolutionNotes = NormalizeOptional(resolutionNotes);
 
             MarkAsUpdated(moderatorUserId);
@@ -113,7 +113,7 @@ namespace Gatherly.Domain.Entities.Moderation
 
             Status = ReportStatus.Dismissed;
             ResolvedByUserId = moderatorUserId;
-            ResolvedAtUtc = DateTime.UtcNow;
+            ResolvedAtUtc = DateTimeOffset .UtcNow;
             ResolutionNotes = NormalizeOptional(resolutionNotes);
 
             MarkAsUpdated(moderatorUserId);

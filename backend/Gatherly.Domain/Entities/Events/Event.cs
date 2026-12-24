@@ -15,9 +15,9 @@ namespace Gatherly.Domain.Entities.Events
 
         public EventStatus Status { get; private set; }
 
-        public DateTime StartsAtUtc { get; private set; }
+        public DateTimeOffset StartsAtUtc { get; private set; }
 
-        public DateTime EndsAtUtc { get; private set; }
+        public DateTimeOffset EndsAtUtc { get; private set; }
         public Guid CategoryId { get; private set; }
         public Guid OrganizerProfileId { get; private set; }
 
@@ -31,8 +31,8 @@ namespace Gatherly.Domain.Entities.Events
         public Event(
     string title,
     string description,
-    DateTime startsAtUtc,
-    DateTime endsAtUtc,
+    DateTimeOffset  startsAtUtc,
+    DateTimeOffset  endsAtUtc,
     Guid organizerProfileId,
     Guid categoryId,
     Guid createdByUserId,
@@ -66,8 +66,8 @@ namespace Gatherly.Domain.Entities.Events
 
             Title = title.Trim();
             Description = description.Trim();
-            StartsAtUtc = startsAtUtc;
-            EndsAtUtc = endsAtUtc;
+            StartsAtUtc = startsAtUtc.ToUniversalTime();
+            EndsAtUtc = endsAtUtc.ToUniversalTime();
             OrganizerProfileId = organizerProfileId;
             PlaceId = placeId;
 
@@ -79,8 +79,8 @@ namespace Gatherly.Domain.Entities.Events
         public void UpdateDetails(
             string title,
             string description,
-            DateTime startsAtUtc,
-            DateTime endsAtUtc,
+            DateTimeOffset  startsAtUtc,
+            DateTimeOffset  endsAtUtc,
             Guid categoryId,
             Guid updatedByUserId)
         {
@@ -111,8 +111,8 @@ namespace Gatherly.Domain.Entities.Events
 
             Title = title.Trim();
             Description = description.Trim();
-            StartsAtUtc = startsAtUtc;
-            EndsAtUtc = endsAtUtc;
+            StartsAtUtc = startsAtUtc.ToUniversalTime();
+            EndsAtUtc = endsAtUtc.ToUniversalTime();
             CategoryId = categoryId;
 
             MarkAsUpdated(updatedByUserId);

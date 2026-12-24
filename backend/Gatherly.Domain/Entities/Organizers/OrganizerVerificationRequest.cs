@@ -20,7 +20,7 @@ namespace Gatherly.Domain.Entities.Organizers
 
         public Guid? ReviewedByUserId { get; private set; }
 
-        public DateTime? ReviewedAtUtc { get; private set; }
+        public DateTimeOffset ? ReviewedAtUtc { get; private set; }
 
         public string? ReviewNotes { get; private set; }
 
@@ -55,6 +55,7 @@ namespace Gatherly.Domain.Entities.Organizers
 
         public void Approve(Guid reviewerUserId, string? reviewNotes = null)
         {
+
             EnsurePending();
 
             ValidateReviewer(reviewerUserId);
@@ -62,7 +63,7 @@ namespace Gatherly.Domain.Entities.Organizers
 
             Status = OrganizerVerificationStatus.Approved;
             ReviewedByUserId = reviewerUserId;
-            ReviewedAtUtc = DateTime.UtcNow;
+            ReviewedAtUtc = DateTimeOffset .UtcNow;
             ReviewNotes = NormalizeOptional(reviewNotes);
 
             MarkAsUpdated(reviewerUserId);
@@ -81,7 +82,7 @@ namespace Gatherly.Domain.Entities.Organizers
 
             Status = OrganizerVerificationStatus.Rejected;
             ReviewedByUserId = reviewerUserId;
-            ReviewedAtUtc = DateTime.UtcNow;
+            ReviewedAtUtc = DateTimeOffset .UtcNow;
             ReviewNotes = reviewNotes.Trim();
 
             MarkAsUpdated(reviewerUserId);
@@ -102,7 +103,7 @@ namespace Gatherly.Domain.Entities.Organizers
 
             Status = OrganizerVerificationStatus.Revoked;
             ReviewedByUserId = reviewerUserId;
-            ReviewedAtUtc = DateTime.UtcNow;
+            ReviewedAtUtc = DateTimeOffset .UtcNow;
             ReviewNotes = reason.Trim();
 
             MarkAsUpdated(reviewerUserId);
@@ -115,10 +116,18 @@ namespace Gatherly.Domain.Entities.Organizers
                     "Only pending requests can be reviewed.");
         }
 
-        private static void ValidateReviewer(Guid reviewerUserId)
+        private void ValidateReviewer(Guid reviewerUserId)
         {
             if (reviewerUserId == Guid.Empty)
                 throw new ArgumentException("Reviewer ID cannot be empty.");
+            //if (reviewerUserId == Guid.Empty)
+            //    throw new ArgumentException(
+            //        "Reviewer ID cannot be empty.",
+            //        nameof(reviewerUserId));
+
+            if (reviewerUserId == SubmittedByUserId)
+                throw new UnauthorizedAccessException(
+                    "Users cannot review their own verification requests.");
         }
 
         private static void ValidateEvidence(
@@ -147,5 +156,16 @@ namespace Gatherly.Domain.Entities.Organizers
                 ? null
                 : value.Trim();
         }
+        //private void ValidateReviewer(Guid reviewerUserId)
+        //{
+        //    if (reviewerUserId == Guid.Empty)
+        //        throw new ArgumentException(
+        //            "Reviewer ID cannot be empty.",
+        //            nameof(reviewerUserId));
+
+        //    if (reviewerUserId == SubmittedByUserId)
+        //        throw new UnauthorizedAccessException(
+        //            "Users cannot review their own verification requests.");
+        //}
     }
 }

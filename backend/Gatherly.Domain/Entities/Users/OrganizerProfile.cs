@@ -51,9 +51,9 @@ namespace Gatherly.Domain.Entities.Users
             string? contactEmail,
             Guid updatedByUserId)
         {
-            if (updatedByUserId != OwnerUserId)
-                throw new InvalidOperationException(
-                    "Only the organizer owner can update these details.");
+            //if (updatedByUserId != OwnerUserId)
+            //    throw new InvalidOperationException(
+            //        "Only the organizer owner can update these details.");
 
             ValidateDetails(name, description, websiteUrl, contactEmail);
 

@@ -19,7 +19,7 @@ namespace Gatherly.Domain.Entities.Moderation
 
         public Guid AssignedByUserId { get; private set; }
 
-        public DateTime? RevokedAtUtc { get; private set; }
+        public DateTimeOffset ? RevokedAtUtc { get; private set; }
 
         public Guid? RevokedByUserId { get; private set; }
 
@@ -75,7 +75,7 @@ namespace Gatherly.Domain.Entities.Moderation
                 throw new InvalidOperationException(
                     "This moderator assignment has already been revoked.");
 
-            RevokedAtUtc = DateTime.UtcNow;
+            RevokedAtUtc = DateTimeOffset .UtcNow;
             RevokedByUserId = revokedByUserId;
             RevocationReason = reason.Trim();
 
