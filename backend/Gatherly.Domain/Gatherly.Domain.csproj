@@ -7,7 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Entities\Moderation\" />
     <Folder Include="ValueObjects\" />
   </ItemGroup>
 
