@@ -9,7 +9,9 @@ namespace Gatherly.Domain.Entities.Discussions
 
     public class DiscussionTopic : AggregateRoot
     {
-        public Guid CreatedByUserId { get; private set; }
+        //public Guid CreatedByUserId { get; private set; }
+
+        public Guid OwnerUserId { get; private set; }
 
         public string Title { get; private set; } = string.Empty;
 
@@ -41,15 +43,17 @@ namespace Gatherly.Domain.Entities.Discussions
             ValidateOptionalId(eventId, nameof(eventId));
             ValidateOptionalId(categoryId, nameof(categoryId));
 
-            CreatedByUserId = createdByUserId;
+            OwnerUserId = createdByUserId;
+            SetCreatedBy(createdByUserId);
+
             Title = title.Trim();
             Content = content.Trim();
             EventId = eventId;
             CategoryId = categoryId;
 
             Status = DiscussionStatus.Published;
-
-            SetCreatedBy(createdByUserId);
+            //CreatedByUserId = createdByUserId;
+            //SetCreatedBy(createdByUserId);
         }
 
         public void UpdateContent(
@@ -57,7 +61,7 @@ namespace Gatherly.Domain.Entities.Discussions
             string content,
             Guid updatedByUserId)
         {
-            if (updatedByUserId != CreatedByUserId)
+            if (updatedByUserId != OwnerUserId)
                 throw new InvalidOperationException(
                     "Only the discussion owner can update this topic.");
 
