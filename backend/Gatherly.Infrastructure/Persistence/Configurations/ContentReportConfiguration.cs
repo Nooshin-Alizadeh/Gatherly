@@ -15,8 +15,7 @@ public sealed class ContentReportConfiguration : IEntityTypeConfiguration<Conten
             .IsRequired();
 
         builder.Property(report => report.TargetType)
-            .HasConversion<string>()
-            .HasMaxLength(30)
+            .HasConversion<int>()
             .IsRequired();
 
         builder.Property(report => report.TargetId)
@@ -30,8 +29,7 @@ public sealed class ContentReportConfiguration : IEntityTypeConfiguration<Conten
             .HasMaxLength(2000);
 
         builder.Property(report => report.Status)
-            .HasConversion<string>()
-            .HasMaxLength(30)
+            .HasConversion<int>()
             .IsRequired();
 
         builder.Property(report => report.ResolutionNotes)

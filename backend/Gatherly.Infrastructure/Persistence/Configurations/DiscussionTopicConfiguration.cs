@@ -24,8 +24,7 @@ public sealed class DiscussionTopicConfiguration : IEntityTypeConfiguration<Disc
             .IsRequired();
 
         builder.Property(topic => topic.Status)
-            .HasConversion<string>()
-            .HasMaxLength(30)
+            .HasConversion<int>()
             .IsRequired();
 
         builder.HasIndex(topic => topic.Status);

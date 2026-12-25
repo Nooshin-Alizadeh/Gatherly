@@ -18,8 +18,7 @@ public sealed class OrganizerVerificationRequestConfiguration : IEntityTypeConfi
             .IsRequired();
 
         builder.Property(request => request.Status)
-            .HasConversion<string>()
-            .HasMaxLength(30)
+            .HasConversion<int>()
             .IsRequired();
 
         builder.Property(request => request.EvidenceDescription)

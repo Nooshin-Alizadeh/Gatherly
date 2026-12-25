@@ -15,16 +15,14 @@ public sealed class ModerationActionConfiguration : IEntityTypeConfiguration<Mod
             .IsRequired();
 
         builder.Property(action => action.TargetType)
-            .HasConversion<string>()
-            .HasMaxLength(30)
+            .HasConversion<int>()
             .IsRequired();
 
         builder.Property(action => action.TargetId)
             .IsRequired();
 
         builder.Property(action => action.ActionType)
-            .HasConversion<string>()
-            .HasMaxLength(30)
+            .HasConversion<int>()
             .IsRequired();
 
         builder.Property(action => action.Reason)

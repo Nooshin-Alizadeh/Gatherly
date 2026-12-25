@@ -19,8 +19,7 @@ public sealed class CommentConfiguration : IEntityTypeConfiguration<Comment>
             .IsRequired();
 
         builder.Property(comment => comment.Status)
-            .HasConversion<string>()
-            .HasMaxLength(30)
+            .HasConversion<int>()
             .IsRequired();
 
         builder.HasIndex(comment => comment.EventId);
