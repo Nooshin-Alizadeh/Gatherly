@@ -1,4 +1,5 @@
 using Gatherly.Domain.Entities.Users;
+using Gatherly.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -37,5 +38,10 @@ public sealed class OrganizerProfileConfiguration : IEntityTypeConfiguration<Org
         builder.HasIndex(profile => profile.OwnerUserId)
             .IsUnique();//?
         builder.HasIndex(o => o.Name);
+
+        builder.HasOne<ApplicationUser>()
+    .WithMany()
+    .HasForeignKey(o => o.OwnerUserId)
+    .OnDelete(DeleteBehavior.Restrict);
     }
 }

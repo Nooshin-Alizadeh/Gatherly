@@ -1,5 +1,6 @@
 using Gatherly.Domain.Entities.Organizers;
 using Gatherly.Domain.Entities.Users;
+using Gatherly.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -64,6 +65,18 @@ public sealed class OrganizerVerificationRequestConfiguration : IEntityTypeConfi
         //});
 
         builder.HasIndex(r => r.ReviewedByUserId);
+
+
+        //identity
+        builder.HasOne<ApplicationUser>()
+    .WithMany()
+    .HasForeignKey(r => r.SubmittedByUserId)
+    .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne<ApplicationUser>()
+            .WithMany()
+            .HasForeignKey(r => r.ReviewedByUserId)
+            .OnDelete(DeleteBehavior.Restrict);
 
     }
 }
