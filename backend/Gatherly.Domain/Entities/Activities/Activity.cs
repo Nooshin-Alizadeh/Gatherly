@@ -119,3 +119,14 @@ public class Activity : AggregateRoot
         return description;
     }
 }
+/*
+ Sports
+ ├── Hiking
+ ├── Cycling
+ └── Swimming
+
+Arts
+ ├── Photography
+ ├── Painting
+ └── Music
+*/

@@ -9,6 +9,8 @@ public sealed class ActivityConfiguration : IEntityTypeConfiguration<Activity>
 {
     public void Configure(EntityTypeBuilder<Activity> builder)
     {
+        // builder.ToTable("Activities");
+
         builder.ConfigureAuditable();
 
         builder.Property(activity => activity.Name)
@@ -24,14 +26,27 @@ public sealed class ActivityConfiguration : IEntityTypeConfiguration<Activity>
         builder.Property(activity => activity.IsActive)
             .IsRequired();
 
-        builder.HasIndex(activity => new { activity.CategoryId, activity.Name })
-            .IsUnique();
+        
 
-        builder.HasIndex(activity => activity.IsActive);
+        
 
         builder.HasOne<Category>()
             .WithMany()
             .HasForeignKey(activity => activity.CategoryId)
             .OnDelete(DeleteBehavior.Restrict);
+        // Indexes
+
+        //builder.HasIndex(activity => activity.IsActive);
+
+        builder.HasIndex(a => a.CategoryId);
+        builder.HasIndex(activity => new { activity.CategoryId, activity.Name })
+            .IsUnique();
+        //builder.HasIndex(a => new
+        //{
+        //    a.CategoryId,
+        //    a.IsActive
+        //});
+
+        builder.HasIndex(a => a.Name);
     }
 }
