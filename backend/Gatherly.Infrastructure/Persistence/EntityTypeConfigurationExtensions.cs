@@ -3,7 +3,7 @@ using Gatherly.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Gatherly.Infrastructure.Persistence.Configurations;
+namespace Gatherly.Infrastructure.Persistence;
 
 internal static class EntityTypeConfigurationExtensions
 {
