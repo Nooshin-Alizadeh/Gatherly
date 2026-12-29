@@ -27,14 +27,40 @@ internal static class EntityTypeConfigurationExtensions
         builder.Property(entity => entity.LastUpdatedByUserId)
             .IsRequired(false);
 
+        builder.ConfigureAuditUserRelationships();
+    }
+
+    private static void ConfigureAuditUserRelationships<TEntity>(
+        this EntityTypeBuilder<TEntity> builder)
+        where TEntity : AuditableEntity
+    {
         builder.HasOne<ApplicationUser>()
-    .WithMany()
-    .HasForeignKey(d => d.CreatedByUserId)
-    .OnDelete(DeleteBehavior.Restrict);
+            .WithMany()
+            .HasForeignKey(entity => entity.CreatedByUserId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne<ApplicationUser>()
             .WithMany()
-            .HasForeignKey(d => d.LastUpdatedByUserId)
+            .HasForeignKey(entity => entity.LastUpdatedByUserId)
             .OnDelete(DeleteBehavior.Restrict);
     }
+
+    //public static EntityTypeBuilder<TEntity>
+    //    ConfigureUserAuditRelationships<TEntity>(
+    //        this EntityTypeBuilder<TEntity> builder)
+    //    where TEntity : AuditableEntity
+    //{
+    //    builder.HasOne<ApplicationUser>()
+    //        .WithMany()
+    //        .HasForeignKey(e => e.CreatedByUserId)
+    //        .OnDelete(DeleteBehavior.Restrict);
+
+    //    builder.HasOne<ApplicationUser>()
+    //        .WithMany()
+    //        .HasForeignKey(e => e.LastUpdatedByUserId)
+    //        .OnDelete(DeleteBehavior.Restrict);
+
+    //    return builder;
+    //}
+
 }
