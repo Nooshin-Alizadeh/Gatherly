@@ -12,6 +12,34 @@ public sealed class ModeratorAssignmentConfiguration : IEntityTypeConfiguration<
     public void Configure(EntityTypeBuilder<ModeratorAssignment> builder)
     {
         //builder.ToTable("ModeratorAssignments");
+        builder.ToTable("ModeratorAssignments", table =>
+        {
+            table.HasCheckConstraint(
+                "CK_ModeratorAssignments_ValidCountryCode",
+                """
+        LEN([CountryCode]) = 2
+        AND [CountryCode] NOT LIKE '%[^A-Z]%'
+        """);
+
+            table.HasCheckConstraint(
+                "CK_ModeratorAssignments_CityRequiresRegion",
+                "[City] IS NULL OR [Region] IS NOT NULL");
+
+            table.HasCheckConstraint(
+                "CK_ModeratorAssignments_RevocationConsistency",
+                """
+        (
+            [RevokedAtUtc] IS NULL
+            AND [RevokedByUserId] IS NULL
+        )
+        OR
+        (
+            [RevokedAtUtc] IS NOT NULL
+            AND [RevokedByUserId] IS NOT NULL
+        )
+        """);
+        });
+
         builder.ConfigureAuditable();
 
         builder.Property(assignment => assignment.ModeratorUserId)

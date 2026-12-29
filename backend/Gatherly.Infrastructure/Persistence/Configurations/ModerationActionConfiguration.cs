@@ -11,6 +11,17 @@ public sealed class ModerationActionConfiguration : IEntityTypeConfiguration<Mod
     public void Configure(EntityTypeBuilder<ModerationAction> builder)
     {
         //builder.ToTable("ModerationActions");
+        builder.ToTable("ModerationActions", table =>
+        {
+            table.HasCheckConstraint(
+                "CK_ModerationActions_ValidTargetType",
+                "[TargetType] IN (1, 2, 3, 4, 5, 6)");
+
+            table.HasCheckConstraint(
+                "CK_ModerationActions_ValidActionType",
+                "[ActionType] IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10)");
+        });
+
         builder.HasKey(action => action.Id);
 
         builder.Property(action => action.ModeratorUserId)

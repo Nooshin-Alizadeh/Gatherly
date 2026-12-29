@@ -12,6 +12,23 @@ public sealed class CommentConfiguration : IEntityTypeConfiguration<Comment>
     public void Configure(EntityTypeBuilder<Comment> builder)
     {
         //builder.ToTable("Comments");
+        builder.ToTable("Comments", table =>
+        {
+            table.HasCheckConstraint(
+                "CK_Comments_ValidStatus",
+                "[Status] IN (1, 2, 3)");
+
+            table.HasCheckConstraint(
+                "CK_Comments_NoSelfParent",
+                "[ParentCommentId] IS NULL OR [ParentCommentId] <> [Id]");
+        });
+        builder.HasAlternateKey(c => new
+        {
+            c.DiscussionTopicId,
+            c.Id
+        });
+
+
         builder.ConfigureAuditable();
 
         builder.Property(comment => comment.AuthorUserId)
@@ -43,10 +60,23 @@ public sealed class CommentConfiguration : IEntityTypeConfiguration<Comment>
             .OnDelete(DeleteBehavior.Restrict);
 
         // Parent comment relationship
+        //builder.HasOne<Comment>()
+        //    .WithMany()
+        //    .HasForeignKey(comment => comment.ParentCommentId)
+        //    .OnDelete(DeleteBehavior.Restrict);
         builder.HasOne<Comment>()
-            .WithMany()
-            .HasForeignKey(comment => comment.ParentCommentId)
-            .OnDelete(DeleteBehavior.Restrict);
+    .WithMany()
+    .HasForeignKey(c => new
+    {
+        c.DiscussionTopicId,
+        c.ParentCommentId
+    })
+    .HasPrincipalKey(c => new
+    {
+        c.DiscussionTopicId,
+        c.Id
+    })
+    .OnDelete(DeleteBehavior.Restrict);
 
         // Indexes
         //builder.HasIndex(comment => comment.EventId);
@@ -73,5 +103,7 @@ public sealed class CommentConfiguration : IEntityTypeConfiguration<Comment>
     .WithMany()
     .HasForeignKey(c => c.AuthorUserId)
     .OnDelete(DeleteBehavior.Restrict);
+
+
     }
 }

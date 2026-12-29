@@ -19,6 +19,10 @@ public sealed class EventConfiguration : IEntityTypeConfiguration<Event>
             table.HasCheckConstraint(
                 "CK_Events_ValidDateRange",
                 "[EndsAtUtc] > [StartsAtUtc]");
+            table.HasCheckConstraint(
+        "CK_Events_ValidStatus",
+        "[Status] IN (1, 2, 3, 4, 5, 6)");
+
         });
 
         builder.ConfigureAuditable();

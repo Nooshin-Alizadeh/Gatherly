@@ -41,11 +41,11 @@ public sealed class ActivityConfiguration : IEntityTypeConfiguration<Activity>
         builder.HasIndex(a => a.CategoryId);
         builder.HasIndex(activity => new { activity.CategoryId, activity.Name })
             .IsUnique();
-        //builder.HasIndex(a => new
-        //{
-        //    a.CategoryId,
-        //    a.IsActive
-        //});
+        builder.HasIndex(a => new
+        {
+            a.CategoryId,
+            a.IsActive
+        });
 
         builder.HasIndex(a => a.Name);
     }

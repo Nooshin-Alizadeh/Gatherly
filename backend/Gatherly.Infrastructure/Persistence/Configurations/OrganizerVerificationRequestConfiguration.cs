@@ -12,6 +12,29 @@ public sealed class OrganizerVerificationRequestConfiguration : IEntityTypeConfi
     {
         //builder.ToTable("OrganizerVerificationRequests");
 
+        builder.ToTable("OrganizerVerificationRequests", table =>
+        {
+            table.HasCheckConstraint(
+                "CK_OrganizerVerificationRequests_ValidStatus",
+                "[Status] IN (1, 2, 3, 4)");
+
+            table.HasCheckConstraint(
+                "CK_OrganizerVerificationRequests_ReviewConsistency",
+                """
+        (
+            [Status] = 1
+            AND [ReviewedByUserId] IS NULL
+            AND [ReviewedAtUtc] IS NULL
+        )
+        OR
+        (
+            [Status] IN (2, 3, 4)
+            AND [ReviewedByUserId] IS NOT NULL
+            AND [ReviewedAtUtc] IS NOT NULL
+        )
+        """);
+        });
+
         builder.ConfigureAuditable();
 
         builder.Property(request => request.OrganizerProfileId)

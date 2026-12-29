@@ -25,6 +25,9 @@ public sealed class DiscussionTopicConfiguration : IEntityTypeConfiguration<Disc
                     CASE WHEN [ActivityId] IS NOT NULL THEN 1 ELSE 0 END
                 ) = 1
                 """);
+            table.HasCheckConstraint(
+    "CK_DiscussionTopics_ValidStatus",
+    "[Status] IN (1, 2, 3, 4)");
         });
 
         builder.ConfigureAuditable();

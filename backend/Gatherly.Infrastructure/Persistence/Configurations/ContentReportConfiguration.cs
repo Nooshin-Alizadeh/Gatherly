@@ -11,6 +11,17 @@ public sealed class ContentReportConfiguration : IEntityTypeConfiguration<Conten
     public void Configure(EntityTypeBuilder<ContentReport> builder)
     {
         //builder.ToTable("ContentReports");
+        builder.ToTable("ContentReports", table =>
+        {
+            table.HasCheckConstraint(
+                "CK_ContentReports_ValidStatus",
+                "[Status] IN (1, 2, 3, 4)");
+
+            table.HasCheckConstraint(
+                "CK_ContentReports_ValidTargetType",
+                "[TargetType] IN (1, 2, 3, 4, 5, 6)");
+        });
+
         builder.ConfigureAuditable();
 
         builder.Property(report => report.ReporterUserId)
