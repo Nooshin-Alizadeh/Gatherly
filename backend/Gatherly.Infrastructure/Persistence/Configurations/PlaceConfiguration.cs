@@ -10,6 +10,21 @@ public sealed class PlaceConfiguration : IEntityTypeConfiguration<Place>
     {
         // Table
         //builder.ToTable("Places");
+        builder.ToTable("Places", table =>
+        {
+            table.HasCheckConstraint(
+                "CK_Places_Latitude_Range",
+                "[Latitude] IS NULL OR ([Latitude] >= -90 AND [Latitude] <= 90)");
+
+            table.HasCheckConstraint(
+                "CK_Places_Longitude_Range",
+                "[Longitude] IS NULL OR ([Longitude] >= -180 AND [Longitude] <= 180)");
+
+            table.HasCheckConstraint(
+                "CK_Places_Coordinates_Paired",
+                "([Latitude] IS NULL AND [Longitude] IS NULL) OR " +
+                "([Latitude] IS NOT NULL AND [Longitude] IS NOT NULL)");
+        });
 
         builder.ConfigureAuditable();
 

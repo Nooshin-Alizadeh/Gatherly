@@ -9,6 +9,7 @@ public sealed class CategoryConfiguration : IEntityTypeConfiguration<Category>
     public void Configure(EntityTypeBuilder<Category> builder)
     {
         // Table
+
         //builder.ToTable("Categories");
 
         builder.ConfigureAuditable();
@@ -24,6 +25,13 @@ public sealed class CategoryConfiguration : IEntityTypeConfiguration<Category>
         //    .IsUnique();
         builder.Property(c => c.ParentCategoryId)
            .IsRequired(false);
+
+        builder.ToTable("Categories", table =>
+        {
+            table.HasCheckConstraint(
+                "CK_Categories_NoSelfParent",
+                "[ParentCategoryId] IS NULL OR [ParentCategoryId] <> [Id]");
+        });
 
         builder.HasOne<Category>()
             .WithMany()
