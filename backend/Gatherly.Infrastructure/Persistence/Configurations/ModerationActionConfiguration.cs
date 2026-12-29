@@ -9,6 +9,7 @@ public sealed class ModerationActionConfiguration : IEntityTypeConfiguration<Mod
 {
     public void Configure(EntityTypeBuilder<ModerationAction> builder)
     {
+        //builder.ToTable("ModerationActions");
         builder.HasKey(action => action.Id);
 
         builder.Property(action => action.ModeratorUserId)
@@ -32,9 +33,10 @@ public sealed class ModerationActionConfiguration : IEntityTypeConfiguration<Mod
         builder.Property(action => action.OccurredAtUtc)
             .IsRequired();
 
-        builder.HasIndex(action => new { action.TargetType, action.TargetId });
-        builder.HasIndex(action => action.OccurredAtUtc);
 
+        
+
+        // Optional relationship to ContentReport
         builder.HasOne<UserProfile>()
             .WithMany()
             .HasForeignKey(action => action.ModeratorUserId)
@@ -44,5 +46,19 @@ public sealed class ModerationActionConfiguration : IEntityTypeConfiguration<Mod
             .WithMany()
             .HasForeignKey(action => action.ContentReportId)
             .OnDelete(DeleteBehavior.SetNull);
+
+        // Indexes
+        //builder.HasIndex(action => new { action.TargetType, action.TargetId });
+        //builder.HasIndex(action => action.OccurredAtUtc);
+        builder.HasIndex(a => a.ModeratorUserId);
+
+        builder.HasIndex(a => new
+        {
+            a.TargetType,
+            a.TargetId,
+            a.OccurredAtUtc
+        });
+
+        builder.HasIndex(a => a.ContentReportId);
     }
 }

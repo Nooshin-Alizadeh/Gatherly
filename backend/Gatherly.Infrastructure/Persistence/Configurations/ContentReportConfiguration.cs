@@ -9,6 +9,7 @@ public sealed class ContentReportConfiguration : IEntityTypeConfiguration<Conten
 {
     public void Configure(EntityTypeBuilder<ContentReport> builder)
     {
+        //builder.ToTable("ContentReports");
         builder.ConfigureAuditable();
 
         builder.Property(report => report.ReporterUserId)
@@ -35,8 +36,10 @@ public sealed class ContentReportConfiguration : IEntityTypeConfiguration<Conten
         builder.Property(report => report.ResolutionNotes)
             .HasMaxLength(2000);
 
-        builder.HasIndex(report => new { report.Status, report.CreatedAtUtc });
-        builder.HasIndex(report => new { report.TargetType, report.TargetId });
+        builder.Property(r => r.ResolvedAtUtc)
+            .HasColumnType("datetimeoffset(7)");
+
+
 
         builder.HasOne<UserProfile>()
             .WithMany()
@@ -52,5 +55,33 @@ public sealed class ContentReportConfiguration : IEntityTypeConfiguration<Conten
             .WithMany()
             .HasForeignKey(report => report.ResolvedByUserId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        // Indexes
+
+        builder.HasIndex(r => new
+        {
+            r.Status,
+            r.CreatedAtUtc
+        });
+
+        builder.HasIndex(r => r.ReporterUserId);
+
+        builder.HasIndex(r => r.AssignedModeratorUserId);
+
+        builder.HasIndex(r => new
+        {
+            r.TargetType,
+            r.TargetId
+        });
+
+        builder.HasIndex(r => r.ResolvedByUserId);
+
     }
 }
+/*
+ TargetType = Event
+TargetId   = [Event GUID]
+
+TargetType = Comment
+TargetId   = [Comment GUID]
+ */

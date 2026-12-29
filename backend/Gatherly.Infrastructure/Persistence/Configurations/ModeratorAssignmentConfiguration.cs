@@ -10,6 +10,7 @@ public sealed class ModeratorAssignmentConfiguration : IEntityTypeConfiguration<
 {
     public void Configure(EntityTypeBuilder<ModeratorAssignment> builder)
     {
+        //builder.ToTable("ModeratorAssignments");
         builder.ConfigureAuditable();
 
         builder.Property(assignment => assignment.ModeratorUserId)
@@ -20,7 +21,8 @@ public sealed class ModeratorAssignmentConfiguration : IEntityTypeConfiguration<
 
         builder.Property(assignment => assignment.CountryCode)
             .HasMaxLength(2)
-            .IsRequired();
+            .IsRequired()
+            .IsUnicode(false);
 
         builder.Property(assignment => assignment.Region)
             .HasMaxLength(100);
@@ -34,15 +36,8 @@ public sealed class ModeratorAssignmentConfiguration : IEntityTypeConfiguration<
         builder.Property(assignment => assignment.RevocationReason)
             .HasMaxLength(1000);
 
-        builder.HasIndex(assignment => new
-        {
-            assignment.ModeratorUserId,
-            assignment.CategoryId,
-            assignment.CountryCode,
-            assignment.Region,
-            assignment.City
-        });
-
+        
+        // Category relationship
         builder.HasOne<UserProfile>()
             .WithMany()
             .HasForeignKey(assignment => assignment.ModeratorUserId)
@@ -57,5 +52,30 @@ public sealed class ModeratorAssignmentConfiguration : IEntityTypeConfiguration<
             .WithMany()
             .HasForeignKey(assignment => assignment.CategoryId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        // Indexes
+
+        builder.HasIndex(assignment => new
+        {
+            assignment.ModeratorUserId,
+            assignment.CategoryId,
+            assignment.CountryCode,
+            assignment.Region,
+            assignment.City
+        });
+
+        builder.HasIndex(a => a.ModeratorUserId);
+
+        builder.HasIndex(a => a.CategoryId);
+
+        //builder.HasIndex(a => new
+        //{
+        //    a.ModeratorUserId,
+        //    a.CategoryId,
+        //    a.CountryCode
+        //});
+
+        builder.HasIndex(a => a.RevokedAtUtc);
+
     }
 }

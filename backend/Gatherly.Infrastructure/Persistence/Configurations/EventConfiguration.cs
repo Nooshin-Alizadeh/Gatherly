@@ -13,6 +13,13 @@ public sealed class EventConfiguration : IEntityTypeConfiguration<Event>
     {
         // Table
         //builder.ToTable("Events");
+        // Table and database constraints
+        builder.ToTable("Events", table =>
+        {
+            table.HasCheckConstraint(
+                "CK_Events_ValidDateRange",
+                "[EndsAtUtc] > [StartsAtUtc]");
+        });
 
         builder.ConfigureAuditable();
 
@@ -31,7 +38,6 @@ public sealed class EventConfiguration : IEntityTypeConfiguration<Event>
         //mapping.Map(s => s.BusinessType).CustomType<BusinessObjectType>();
         builder.Property(e => e.Status)
             .IsRequired()
-            
             .HasConversion<int>();
 
         builder.Property(eventEntity => eventEntity.StartsAtUtc)
@@ -39,7 +45,8 @@ public sealed class EventConfiguration : IEntityTypeConfiguration<Event>
 
         builder.Property(eventEntity => eventEntity.EndsAtUtc)
             .IsRequired();
-
+        builder.Property(e => e.PlaceId)
+            .IsRequired(false);
         //builder.HasIndex(eventEntity => eventEntity.StartsAtUtc);
         //builder.HasIndex(eventEntity => eventEntity.Status);
 
@@ -63,20 +70,22 @@ public sealed class EventConfiguration : IEntityTypeConfiguration<Event>
             e.StartsAtUtc
         });
         // Relationships
+        // Category relationship
         builder.HasOne<Category>()
             .WithMany()
             .HasForeignKey(eventEntity => eventEntity.CategoryId)
             .OnDelete(DeleteBehavior.Restrict);
-
+        // Organizer relationship
         builder.HasOne<OrganizerProfile>()
             .WithMany()
             .HasForeignKey(eventEntity => eventEntity.OrganizerProfileId)
             .OnDelete(DeleteBehavior.Restrict);
-
+        // Optional Place relationship
         builder.HasOne<Place>()
             .WithMany()
             .HasForeignKey(eventEntity => eventEntity.PlaceId)
-            .OnDelete(DeleteBehavior.SetNull);
+            .OnDelete(DeleteBehavior.Restrict);
+            //.OnDelete(DeleteBehavior.SetNull);
 
         builder.HasOne<UserProfile>()
             .WithMany()
