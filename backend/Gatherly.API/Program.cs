@@ -1,13 +1,24 @@
+using Gatherly.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
+// Register application services
 builder.Services.AddControllers();
-//builder.Services.AddOpenApi();
+builder.Services.AddAuthorization();
+
+// Register SQL Server DbContext
+var connectionString =
+    builder.Configuration.GetConnectionString("GatherlyConnection")
+    ?? throw new InvalidOperationException(
+        "Connection string 'GatherlyConnection' was not found.");
+
+builder.Services.AddDbContext<GatherlyDbContext>(options =>
+    options.UseSqlServer(connectionString));
+
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-
+// Configure HTTP request pipeline
 app.UseHttpsRedirection();
 
 app.UseAuthorization();

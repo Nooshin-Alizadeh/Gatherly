@@ -8,4 +8,8 @@
     <DockerfileContext>..\..\Gatherly</DockerfileContext>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Gatherly.Infrastructure\Gatherly.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>
