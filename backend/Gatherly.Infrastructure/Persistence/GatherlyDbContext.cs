@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Microsoft.EntityFrameworkCore;
-using Gatherly.Domain.Entities.Activities;
+﻿using Gatherly.Domain.Entities.Activities;
 using Gatherly.Domain.Entities.Categories;
 using Gatherly.Domain.Entities.Discussions;
 using Gatherly.Domain.Entities.Events;
@@ -10,10 +6,17 @@ using Gatherly.Domain.Entities.Moderation;
 using Gatherly.Domain.Entities.Organizers;
 using Gatherly.Domain.Entities.Places;
 using Gatherly.Domain.Entities.Users;
+using Gatherly.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Text;
 namespace Gatherly.Infrastructure.Persistence
 {
 
-    public class GatherlyDbContext : DbContext
+    public class GatherlyDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>
     {
         public GatherlyDbContext(
             DbContextOptions<GatherlyDbContext> options)
