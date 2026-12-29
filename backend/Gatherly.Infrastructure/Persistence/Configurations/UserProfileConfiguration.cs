@@ -1,4 +1,5 @@
 using Gatherly.Domain.Entities.Users;
+using Gatherly.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -23,5 +24,12 @@ public sealed class UserProfileConfiguration : IEntityTypeConfiguration<UserProf
             .HasMaxLength(500);
         // Index
         builder.HasIndex(u => u.DisplayName);
+
+        // One-to-one relationship with ASP.NET Core Identity
+        builder.HasOne<ApplicationUser>()
+            .WithOne()
+            .HasForeignKey<UserProfile>(profile => profile.Id)
+            .OnDelete(DeleteBehavior.Restrict);
+
     }
 }
