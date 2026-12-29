@@ -9,6 +9,8 @@ public sealed class OrganizerVerificationRequestConfiguration : IEntityTypeConfi
 {
     public void Configure(EntityTypeBuilder<OrganizerVerificationRequest> builder)
     {
+        //builder.ToTable("OrganizerVerificationRequests");
+
         builder.ConfigureAuditable();
 
         builder.Property(request => request.OrganizerProfileId)
@@ -30,8 +32,7 @@ public sealed class OrganizerVerificationRequestConfiguration : IEntityTypeConfi
         builder.Property(request => request.ReviewNotes)
             .HasMaxLength(2000);
 
-        builder.HasIndex(request => new { request.Status, request.CreatedAtUtc });
-        builder.HasIndex(request => request.OrganizerProfileId);
+
 
         builder.HasOne<OrganizerProfile>()
             .WithMany()
@@ -47,5 +48,34 @@ public sealed class OrganizerVerificationRequestConfiguration : IEntityTypeConfi
             .WithMany()
             .HasForeignKey(request => request.ReviewedByUserId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        // Indexes
+        builder.HasIndex(request => new { request.Status, request.CreatedAtUtc });
+        builder.HasIndex(request => request.OrganizerProfileId);
+
+        //builder.HasIndex(r => r.OrganizerProfileId);
+
+        builder.HasIndex(r => r.SubmittedByUserId);
+
+        //builder.HasIndex(r => new
+        //{
+        //    r.Status,
+        //    r.CreatedAtUtc
+        //});
+
+        builder.HasIndex(r => r.ReviewedByUserId);
+
     }
 }
+
+/*
+ OrganizerProfile
+       |
+       | 1-to-many
+       |
+       +---- Verification Request 1: Rejected
+       |
+       +---- Verification Request 2: Approved
+       |
+       +---- Verification Request 3: Revoked
+ */

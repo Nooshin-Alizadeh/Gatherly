@@ -8,6 +8,7 @@ public sealed class OrganizerProfileConfiguration : IEntityTypeConfiguration<Org
 {
     public void Configure(EntityTypeBuilder<OrganizerProfile> builder)
     {
+        //builder.ToTable("OrganizerProfiles");
         builder.ConfigureAuditable();
 
         builder.Property(profile => profile.OwnerUserId)
@@ -26,12 +27,15 @@ public sealed class OrganizerProfileConfiguration : IEntityTypeConfiguration<Org
         builder.Property(profile => profile.ContactEmail)
             .HasMaxLength(254);
 
-        builder.HasIndex(profile => profile.OwnerUserId)
-            .IsUnique();
+        
 
         builder.HasOne<UserProfile>()
             .WithMany()
             .HasForeignKey(profile => profile.OwnerUserId)
             .OnDelete(DeleteBehavior.Restrict);
+        // Indexes
+        builder.HasIndex(profile => profile.OwnerUserId)
+            .IsUnique();//?
+        builder.HasIndex(o => o.Name);
     }
 }

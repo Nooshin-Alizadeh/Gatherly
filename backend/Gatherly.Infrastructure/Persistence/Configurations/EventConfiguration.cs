@@ -12,7 +12,7 @@ public sealed class EventConfiguration : IEntityTypeConfiguration<Event>
     public void Configure(EntityTypeBuilder<Event> builder)
     {
         // Table
-        builder.ToTable("Events");
+        //builder.ToTable("Events");
 
         builder.ConfigureAuditable();
 

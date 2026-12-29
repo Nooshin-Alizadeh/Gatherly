@@ -8,6 +8,7 @@ public sealed class UserProfileConfiguration : IEntityTypeConfiguration<UserProf
 {
     public void Configure(EntityTypeBuilder<UserProfile> builder)
     {
+        //builder.ToTable("UserProfiles");
         builder.ConfigureAuditable();
 
         builder.Property(profile => profile.DisplayName)
@@ -15,9 +16,12 @@ public sealed class UserProfileConfiguration : IEntityTypeConfiguration<UserProf
             .IsRequired();
 
         builder.Property(profile => profile.Bio)
-            .HasMaxLength(500);
+            .HasMaxLength(1000);
+            //.HasMaxLength(500);
 
         builder.Property(profile => profile.AvatarStorageKey)
             .HasMaxLength(500);
+        // Index
+        builder.HasIndex(u => u.DisplayName);
     }
 }
