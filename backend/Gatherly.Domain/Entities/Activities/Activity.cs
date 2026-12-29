@@ -130,3 +130,8 @@ Arts
  ├── Painting
  └── Music
 */
+/*
+Place ───────────────┐
+Event ───────────────┼── DiscussionTopic ─── Comments
+Activity ────────────┘
+ */

@@ -1,9 +1,9 @@
+
+using Gatherly.Domain.Entities.Activities;
 using Gatherly.Domain.Entities.Categories;
 using Gatherly.Domain.Entities.Discussions;
 using Gatherly.Domain.Entities.Events;
 using Gatherly.Domain.Entities.Places;
-using Gatherly.Domain.Entities.Activities;
-using Gatherly.Domain.Entities.Users;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -13,51 +13,83 @@ public sealed class DiscussionTopicConfiguration : IEntityTypeConfiguration<Disc
 {
     public void Configure(EntityTypeBuilder<DiscussionTopic> builder)
     {
+        builder.ToTable("DiscussionTopics", table =>
+        {
+            table.HasCheckConstraint(
+                "CK_DiscussionTopics_ExactlyOneSubject",
+                """
+                (
+                    CASE WHEN [PlaceId] IS NOT NULL THEN 1 ELSE 0 END +
+                    CASE WHEN [EventId] IS NOT NULL THEN 1 ELSE 0 END +
+                    CASE WHEN [ActivityId] IS NOT NULL THEN 1 ELSE 0 END
+                ) = 1
+                """);
+        });
+
         builder.ConfigureAuditable();
 
-        builder.Property(topic => topic.OwnerUserId)
-            .IsRequired();
 
         builder.Property(topic => topic.Title)
             .HasMaxLength(200)
             .IsRequired();
-
+            
         builder.Property(topic => topic.Content)
-            .IsRequired();
+            .IsRequired()
+            .HasMaxLength(10000);
 
         builder.Property(topic => topic.Status)
-            .HasConversion<int>()
+            .IsRequired()
+            .HasConversion<int>();
+
+        builder.Property(topic => topic.OwnerUserId)
             .IsRequired();
 
-        builder.HasIndex(topic => topic.Status);
-        builder.HasIndex(topic => topic.EventId);
-        builder.HasIndex(topic => topic.PlaceId);
-        builder.HasIndex(topic => topic.ActivityId);
-        builder.HasIndex(topic => topic.CategoryId);
+        builder.Property(topic => topic.CategoryId)
+            .IsRequired(false);
 
-        builder.HasOne<UserProfile>()
+    
+        // Subject relationships
+        builder.HasOne<Place>()
             .WithMany()
-            .HasForeignKey(topic => topic.OwnerUserId)
+            .HasForeignKey(topic => topic.PlaceId)
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne<Event>()
             .WithMany()
             .HasForeignKey(topic => topic.EventId)
-            .OnDelete(DeleteBehavior.Cascade);
-
-        builder.HasOne<Place>()
-            .WithMany()
-            .HasForeignKey(topic => topic.PlaceId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne<Activity>()
             .WithMany()
             .HasForeignKey(topic => topic.ActivityId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.Restrict);
 
+        // Optional category relationship
         builder.HasOne<Category>()
             .WithMany()
             .HasForeignKey(topic => topic.CategoryId)
-            .OnDelete(DeleteBehavior.SetNull);
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // One discussion page per subject
+        builder.HasIndex(topic => topic.PlaceId)
+            .IsUnique()
+            .HasFilter("[PlaceId] IS NOT NULL");
+
+        builder.HasIndex(topic => topic.EventId)
+            .IsUnique()
+            .HasFilter("[EventId] IS NOT NULL");
+
+        builder.HasIndex(topic => topic.ActivityId)
+            .IsUnique()
+            .HasFilter("[ActivityId] IS NOT NULL");
+
+        // Other indexes
+        builder.HasIndex(topic => topic.CategoryId);
+
+        builder.HasIndex(topic => new
+        {
+            topic.Status,
+            topic.CreatedAtUtc
+        });
     }
 }
