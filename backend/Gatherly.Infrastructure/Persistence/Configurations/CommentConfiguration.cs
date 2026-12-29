@@ -22,7 +22,7 @@ public sealed class CommentConfiguration : IEntityTypeConfiguration<Comment>
             .HasConversion<int>()
             .IsRequired();
 
-        builder.HasIndex(comment => comment.EventId);
+        //builder.HasIndex(comment => comment.EventId);
         builder.HasIndex(comment => comment.DiscussionTopicId);
         builder.HasIndex(comment => comment.ParentCommentId);
 
@@ -31,10 +31,10 @@ public sealed class CommentConfiguration : IEntityTypeConfiguration<Comment>
             .HasForeignKey(comment => comment.AuthorUserId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne<Event>()
-            .WithMany()
-            .HasForeignKey(comment => comment.EventId)
-            .OnDelete(DeleteBehavior.Cascade);
+        //builder.HasOne<Event>()
+        //    .WithMany()
+        //    .HasForeignKey(comment => comment.EventId)
+        //    .OnDelete(DeleteBehavior.Cascade);
 
         builder.HasOne<DiscussionTopic>()
             .WithMany()

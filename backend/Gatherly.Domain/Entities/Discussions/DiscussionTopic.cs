@@ -19,10 +19,15 @@ namespace Gatherly.Domain.Entities.Discussions
 
         public Guid? EventId { get; private set; }
 
+        public Guid? PlaceId { get; private set; }
+
+        public Guid? ActivityId { get; private set; }
+
         public Guid? CategoryId { get; private set; }
 
         public DiscussionStatus Status { get; private set; }
 
+        
         private DiscussionTopic()
         {
             // For EF Core
@@ -33,7 +38,9 @@ namespace Gatherly.Domain.Entities.Discussions
             string title,
             string content,
             Guid? eventId = null,
-            Guid? categoryId = null)
+            Guid? categoryId = null,
+            Guid? placeId=null,
+            Guid? activityId = null)
         {
             ValidateDetails(title, content);
 
@@ -42,13 +49,15 @@ namespace Gatherly.Domain.Entities.Discussions
 
             ValidateOptionalId(eventId, nameof(eventId));
             ValidateOptionalId(categoryId, nameof(categoryId));
-
+            ValidateSubject(placeId, eventId, activityId);
             OwnerUserId = createdByUserId;
             SetCreatedBy(createdByUserId);
 
             Title = title.Trim();
             Content = content.Trim();
             EventId = eventId;
+            PlaceId = placeId;
+            ActivityId = activityId;
             CategoryId = categoryId;
 
             Status = DiscussionStatus.Published;
@@ -146,6 +155,31 @@ namespace Gatherly.Domain.Entities.Discussions
                 throw new ArgumentException(
                     $"{parameterName} cannot be an empty GUID.",
                     parameterName);
+        }
+
+        private static void ValidateSubject(
+    Guid? placeId,
+    Guid? eventId,
+    Guid? activityId)
+        {
+            var subjectCount =
+                (placeId.HasValue ? 1 : 0) +
+                (eventId.HasValue ? 1 : 0) +
+                (activityId.HasValue ? 1 : 0);
+
+            if (subjectCount != 1)
+            {
+                throw new ArgumentException(
+                    "A discussion page must belong to exactly one subject.");
+            }
+
+            if (placeId == Guid.Empty ||
+                eventId == Guid.Empty ||
+                activityId == Guid.Empty)
+            {
+                throw new ArgumentException(
+                    "Subject IDs cannot be empty.");
+            }
         }
 
         private static void EnsureModeratorId(Guid moderatorUserId)

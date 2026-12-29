@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
+using Gatherly.Domain.Entities.Activities;
 using Gatherly.Domain.Entities.Categories;
 using Gatherly.Domain.Entities.Discussions;
 using Gatherly.Domain.Entities.Events;
@@ -29,6 +30,8 @@ namespace Gatherly.Infrastructure.Persistence
         public DbSet<Place> Places => Set<Place>();
 
         public DbSet<Category> Categories => Set<Category>();
+
+        public DbSet<Activity> Activities => Set<Activity>();
 
         // Organizers
         public DbSet<OrganizerProfile> OrganizerProfiles =>

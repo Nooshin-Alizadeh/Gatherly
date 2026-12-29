@@ -1,6 +1,8 @@
 using Gatherly.Domain.Entities.Categories;
 using Gatherly.Domain.Entities.Discussions;
 using Gatherly.Domain.Entities.Events;
+using Gatherly.Domain.Entities.Places;
+using Gatherly.Domain.Entities.Activities;
 using Gatherly.Domain.Entities.Users;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -29,6 +31,8 @@ public sealed class DiscussionTopicConfiguration : IEntityTypeConfiguration<Disc
 
         builder.HasIndex(topic => topic.Status);
         builder.HasIndex(topic => topic.EventId);
+        builder.HasIndex(topic => topic.PlaceId);
+        builder.HasIndex(topic => topic.ActivityId);
         builder.HasIndex(topic => topic.CategoryId);
 
         builder.HasOne<UserProfile>()
@@ -39,6 +43,16 @@ public sealed class DiscussionTopicConfiguration : IEntityTypeConfiguration<Disc
         builder.HasOne<Event>()
             .WithMany()
             .HasForeignKey(topic => topic.EventId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasOne<Place>()
+            .WithMany()
+            .HasForeignKey(topic => topic.PlaceId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasOne<Activity>()
+            .WithMany()
+            .HasForeignKey(topic => topic.ActivityId)
             .OnDelete(DeleteBehavior.Cascade);
 
         builder.HasOne<Category>()

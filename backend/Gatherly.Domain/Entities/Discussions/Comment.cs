@@ -11,7 +11,7 @@ namespace Gatherly.Domain.Entities.Discussions
     {
         public Guid AuthorUserId { get; private set; }
 
-        public Guid? EventId { get; private set; }
+        //public Guid? EventId { get; private set; }
 
         public Guid? DiscussionTopicId { get; private set; }
 
@@ -28,13 +28,13 @@ namespace Gatherly.Domain.Entities.Discussions
         public Comment(
             Guid authorUserId,
             string content,
-            Guid? eventId = null,
+            //Guid? eventId = null,
             Guid? discussionTopicId = null,
             Guid? parentCommentId = null)
         {
             ValidateUserId(authorUserId);
             ValidateContent(content);
-            ValidateTarget(eventId, discussionTopicId);
+            //ValidateTarget(eventId, discussionTopicId);
 
             if (parentCommentId == Guid.Empty)
                 throw new ArgumentException(
@@ -44,7 +44,7 @@ namespace Gatherly.Domain.Entities.Discussions
             AuthorUserId = authorUserId;
             Content = content.Trim();
 
-            EventId = eventId;
+            //EventId = eventId;
             DiscussionTopicId = discussionTopicId;
             ParentCommentId = parentCommentId;
 
@@ -137,20 +137,20 @@ namespace Gatherly.Domain.Entities.Discussions
                     nameof(content));
         }
 
-        private static void ValidateTarget(
-            Guid? eventId,
-            Guid? discussionTopicId)
-        {
-            bool hasEvent = eventId.HasValue;
-            bool hasDiscussion = discussionTopicId.HasValue;
+        //private static void ValidateTarget(
+        //    //Guid? eventId,
+        //    Guid? discussionTopicId)
+        //{
+        //    //bool hasEvent = eventId.HasValue;
+        //    bool hasDiscussion = discussionTopicId.HasValue;
 
-            if (hasEvent == hasDiscussion)
-                throw new ArgumentException(
-                    "A comment must belong to exactly one Event or Discussion Topic.");
+        //    if (hasEvent == hasDiscussion)
+        //        throw new ArgumentException(
+        //            "A comment must belong to exactly one Event or Discussion Topic.");
 
-            if (eventId == Guid.Empty || discussionTopicId == Guid.Empty)
-                throw new ArgumentException(
-                    "Target ID cannot be empty.");
-        }
+        //    if (eventId == Guid.Empty || discussionTopicId == Guid.Empty)
+        //        throw new ArgumentException(
+        //            "Target ID cannot be empty.");
+        //}
     }
 }
