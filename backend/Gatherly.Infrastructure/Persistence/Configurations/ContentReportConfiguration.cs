@@ -1,5 +1,6 @@
 using Gatherly.Domain.Entities.Moderation;
 using Gatherly.Domain.Entities.Users;
+using Gatherly.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -75,6 +76,21 @@ public sealed class ContentReportConfiguration : IEntityTypeConfiguration<Conten
         });
 
         builder.HasIndex(r => r.ResolvedByUserId);
+
+        builder.HasOne<ApplicationUser>()
+    .WithMany()
+    .HasForeignKey(r => r.ReporterUserId)
+    .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne<ApplicationUser>()
+            .WithMany()
+            .HasForeignKey(r => r.AssignedModeratorUserId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne<ApplicationUser>()
+            .WithMany()
+            .HasForeignKey(r => r.ResolvedByUserId)
+            .OnDelete(DeleteBehavior.Restrict);
 
     }
 }

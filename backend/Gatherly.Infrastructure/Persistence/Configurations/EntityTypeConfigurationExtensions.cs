@@ -1,4 +1,5 @@
 using Gatherly.Domain.Entities.Common;
+using Gatherly.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -25,5 +26,15 @@ internal static class EntityTypeConfigurationExtensions
 
         builder.Property(entity => entity.LastUpdatedByUserId)
             .IsRequired(false);
+
+        builder.HasOne<ApplicationUser>()
+    .WithMany()
+    .HasForeignKey(d => d.CreatedByUserId)
+    .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne<ApplicationUser>()
+            .WithMany()
+            .HasForeignKey(d => d.LastUpdatedByUserId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

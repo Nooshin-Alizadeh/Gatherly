@@ -1,6 +1,7 @@
 using Gatherly.Domain.Entities.Categories;
 using Gatherly.Domain.Entities.Moderation;
 using Gatherly.Domain.Entities.Users;
+using Gatherly.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -76,6 +77,21 @@ public sealed class ModeratorAssignmentConfiguration : IEntityTypeConfiguration<
         //});
 
         builder.HasIndex(a => a.RevokedAtUtc);
+
+        builder.HasOne<ApplicationUser>()
+    .WithMany()
+    .HasForeignKey(a => a.ModeratorUserId)
+    .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne<ApplicationUser>()
+            .WithMany()
+            .HasForeignKey(a => a.AssignedByUserId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne<ApplicationUser>()
+            .WithMany()
+            .HasForeignKey(a => a.RevokedByUserId)
+            .OnDelete(DeleteBehavior.Restrict);
 
     }
 }

@@ -2,6 +2,7 @@ using Gatherly.Domain.Entities.Categories;
 using Gatherly.Domain.Entities.Events;
 using Gatherly.Domain.Entities.Places;
 using Gatherly.Domain.Entities.Users;
+using Gatherly.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -91,5 +92,6 @@ public sealed class EventConfiguration : IEntityTypeConfiguration<Event>
             .WithMany()
             .HasForeignKey(eventEntity => eventEntity.CreatedByUserId)
             .OnDelete(DeleteBehavior.Restrict);
+
     }
 }

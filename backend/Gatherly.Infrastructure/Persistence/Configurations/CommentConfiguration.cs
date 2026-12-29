@@ -1,6 +1,7 @@
 
 using Gatherly.Domain.Entities.Discussions;
 using Gatherly.Domain.Entities.Users;
+using Gatherly.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -67,5 +68,10 @@ public sealed class CommentConfiguration : IEntityTypeConfiguration<Comment>
             comment.DiscussionTopicId,
             comment.Status
         });
+
+        builder.HasOne<ApplicationUser>()
+    .WithMany()
+    .HasForeignKey(c => c.AuthorUserId)
+    .OnDelete(DeleteBehavior.Restrict);
     }
 }
