@@ -13,6 +13,26 @@ public sealed class ContentReportConfiguration : IEntityTypeConfiguration<Conten
         //builder.ToTable("ContentReports");
         builder.ToTable("ContentReports", table =>
         {
+            /*
+             enforce consistency between Status, ResolvedByUserId, and ResolvedAtUtc. Pasted text(3).txt
+For example, the database could accept a report marked Resolved without recording who resolved it.
+            */
+            table.HasCheckConstraint(
+       "CK_ContentReports_ResolutionConsistency",
+       """
+        (
+            [Status] IN (1, 2)
+            AND [ResolvedByUserId] IS NULL
+            AND [ResolvedAtUtc] IS NULL
+        )
+        OR
+        (
+            [Status] IN (3, 4)
+            AND [ResolvedByUserId] IS NOT NULL
+            AND [ResolvedAtUtc] IS NOT NULL
+        )
+        """);
+
             table.HasCheckConstraint(
                 "CK_ContentReports_ValidStatus",
                 "[Status] IN (1, 2, 3, 4)");
@@ -52,21 +72,6 @@ public sealed class ContentReportConfiguration : IEntityTypeConfiguration<Conten
             .HasColumnType("datetimeoffset(7)");
 
 
-
-        builder.HasOne<UserProfile>()
-            .WithMany()
-            .HasForeignKey(report => report.ReporterUserId)
-            .OnDelete(DeleteBehavior.Restrict);
-
-        builder.HasOne<UserProfile>()
-            .WithMany()
-            .HasForeignKey(report => report.AssignedModeratorUserId)
-            .OnDelete(DeleteBehavior.Restrict);
-
-        builder.HasOne<UserProfile>()
-            .WithMany()
-            .HasForeignKey(report => report.ResolvedByUserId)
-            .OnDelete(DeleteBehavior.Restrict);
 
         // Indexes
 

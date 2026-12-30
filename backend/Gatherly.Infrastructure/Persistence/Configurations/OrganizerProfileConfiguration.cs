@@ -28,15 +28,11 @@ public sealed class OrganizerProfileConfiguration : IEntityTypeConfiguration<Org
         builder.Property(profile => profile.ContactEmail)
             .HasMaxLength(254);
 
-        
 
-        builder.HasOne<UserProfile>()
-            .WithMany()
-            .HasForeignKey(profile => profile.OwnerUserId)
-            .OnDelete(DeleteBehavior.Restrict);
+
         // Indexes
-        builder.HasIndex(profile => profile.OwnerUserId)
-            .IsUnique();//?
+        builder.HasIndex(profile => profile.OwnerUserId);
+            //.IsUnique();//?
         builder.HasIndex(o => o.Name);
 
         builder.HasOne<ApplicationUser>()

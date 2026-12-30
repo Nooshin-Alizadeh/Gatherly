@@ -63,16 +63,6 @@ public sealed class OrganizerVerificationRequestConfiguration : IEntityTypeConfi
             .HasForeignKey(request => request.OrganizerProfileId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne<UserProfile>()
-            .WithMany()
-            .HasForeignKey(request => request.SubmittedByUserId)
-            .OnDelete(DeleteBehavior.Restrict);
-
-        builder.HasOne<UserProfile>()
-            .WithMany()
-            .HasForeignKey(request => request.ReviewedByUserId)
-            .OnDelete(DeleteBehavior.Restrict);
-
         // Indexes
         builder.HasIndex(request => new { request.Status, request.CreatedAtUtc });
         builder.HasIndex(request => request.OrganizerProfileId);

@@ -49,15 +49,10 @@ public sealed class ModerationActionConfiguration : IEntityTypeConfiguration<Mod
         
 
         // Optional relationship to ContentReport
-        builder.HasOne<UserProfile>()
-            .WithMany()
-            .HasForeignKey(action => action.ModeratorUserId)
-            .OnDelete(DeleteBehavior.Restrict);
-
         builder.HasOne<ContentReport>()
             .WithMany()
             .HasForeignKey(action => action.ContentReportId)
-            .OnDelete(DeleteBehavior.SetNull);
+            .OnDelete(DeleteBehavior.Restrict);
 
         // Indexes
         //builder.HasIndex(action => new { action.TargetType, action.TargetId });

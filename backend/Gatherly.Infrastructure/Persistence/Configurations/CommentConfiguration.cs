@@ -48,11 +48,6 @@ public sealed class CommentConfiguration : IEntityTypeConfiguration<Comment>
             .IsRequired();
 
 
-        builder.HasOne<UserProfile>()
-                    .WithMany()
-                    .HasForeignKey(comment => comment.AuthorUserId)
-                    .OnDelete(DeleteBehavior.Restrict);
-
         // Discussion relationship
         builder.HasOne<DiscussionTopic>()
             .WithMany()
