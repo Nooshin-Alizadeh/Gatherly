@@ -17,10 +17,12 @@ public sealed class ModeratorAssignmentConfiguration : IEntityTypeConfiguration<
             builder.ToTable(table =>
             {
                 table.HasCheckConstraint(
-                    "CK_ModeratorAssignments_ValidCountryCode",
-                    "LEN([CountryCode]) = 2 " +
-                    "AND [CountryCode] NOT LIKE '%[^A-Z]%' " +
-                    "AND [CountryCode] = UPPER([CountryCode])");
+    "CK_ModeratorAssignments_ValidCountryCode",
+    """
+    DATALENGTH([CountryCode]) = 2
+    AND [CountryCode] COLLATE Latin1_General_100_BIN2
+        NOT LIKE '%[^A-Z]%'
+    """);
             });
             //    table.HasCheckConstraint(
             //        "CK_ModeratorAssignments_ValidCountryCode",

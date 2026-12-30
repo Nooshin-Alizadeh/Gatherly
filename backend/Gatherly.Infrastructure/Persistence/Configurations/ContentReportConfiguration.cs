@@ -21,13 +21,22 @@ For example, the database could accept a report marked Resolved without recordin
        "CK_ContentReports_ResolutionConsistency",
        """
         (
-            [Status] IN (1, 2)
+            [Status] = 1
+            AND [AssignedModeratorUserId] IS NULL
+            AND [ResolvedByUserId] IS NULL
+            AND [ResolvedAtUtc] IS NULL
+        )
+        OR
+        (
+            [Status] = 2
+            AND [AssignedModeratorUserId] IS NOT NULL
             AND [ResolvedByUserId] IS NULL
             AND [ResolvedAtUtc] IS NULL
         )
         OR
         (
             [Status] IN (3, 4)
+            AND [AssignedModeratorUserId] IS NOT NULL
             AND [ResolvedByUserId] IS NOT NULL
             AND [ResolvedAtUtc] IS NOT NULL
         )
